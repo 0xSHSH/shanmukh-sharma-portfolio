@@ -1,6 +1,6 @@
 # Shanmukh Sharma — Portfolio
 
-Personal portfolio of Shanmukh Sharma, an AI & Full-Stack Developer and BE Information Technology student based in Pune, India
+Personal portfolio of Shanmukh Sharma, an AI & Full-Stack Developer and BE Information Technology student based in Pune, India.
 
 Built with Next.js (App Router), TypeScript and Tailwind CSS.
 
