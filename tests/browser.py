@@ -16,7 +16,14 @@ with sync_playwright() as pw:
             assert response.ok,(path,response.status)
             p.wait_for_selector("h1")
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),path
+        if w==390:
+            p.route("**/api/calendar",lambda route:route.abort())
         visit("/")
+        p.locator("#github-activity").scroll_into_view_if_needed()
+        p.wait_for_function('document.querySelectorAll("#github-activity svg rect").length >= 365')
+        if w==390:
+            expect(p.locator("[data-calendar]")).to_have_attribute("data-calendar","snapshot")
+        p.evaluate("window.scrollTo(0,0)")
         p.wait_for_timeout(1800)
         p.screenshot(path=f"previews/home-{w}.png")
         toggle=p.get_by_role("button",name="Toggle theme")
