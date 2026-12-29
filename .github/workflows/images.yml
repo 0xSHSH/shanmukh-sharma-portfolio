@@ -1,0 +1,39 @@
+name: Prepare portfolio images
+on: 
+  push:
+    branches: ['portfolio/reader-tools']
+    paths: ['.github/workflows/images.yml']
+permissions:
+  contents: write
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install pillow qrcode
+          python - <<'PY'
+          import urllib.request as u, io, qrcode
+          from PIL import Image
+          for name,path in {
+            "pylib":"PyLibProjects/HEAD/screens/library-1440.png",
+            "agentfleet":"agentfleet/HEAD/docs/screens/desktop.png",
+            "pairleaf":"pairleaf/HEAD/docs/screenshots/light.png",
+            "lanefuse":"lanefuse/HEAD/docs/screenshot.png",
+            "aether":"aether-ai/HEAD/screens/1400.png",
+            "handbook":"ai-engineer-handbook/HEAD/screens/home-1440.png",
+            "replyforge":"replyforge/HEAD/docs/studio.png"
+          }.items():
+              try:
+                  image=Image.open(io.BytesIO(u.urlopen("https://raw.githubusercontent.com/0xSHSH/"+path,timeout=15).read())).convert("RGB")
+                  image.thumbnail((1440,1100))
+                  image.save("public/projects/"+name+".webp",quality=88)
+                  print("Saved",name)
+              except Exception as e: print("Missing",name,str(e))
+          qrcode.make("https://shanmukh-sharma-portfolio.vercel.app/").save("public/share.png")
+          PY
+          git add public/projects public/share.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit -m 'Include public project screenshots and portfolio QR'
+          git push origin HEAD:portfolio/reader-tools
