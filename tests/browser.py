@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     for w in (1440,390):
         p=browser.new_page(viewport={"width":w,"height":940})
         errors=[]
-        p.on("pageerror",lambda e:errors.append(str(e)))
+        p.on("pageerror",lambda e:errors.append((p.url,str(e))))
         p.set_default_timeout(9000)
         def visit(path):
             response=p.goto(base+path,wait_until='domcontentloaded')
@@ -19,6 +19,12 @@ with sync_playwright() as pw:
         visit("/")
         p.wait_for_timeout(1800)
         p.screenshot(path=f"previews/home-{w}.png")
+        toggle=p.get_by_role("button",name="Toggle theme")
+        toggle.click()
+        p.wait_for_function("document.documentElement.classList.contains('light')")
+        p.wait_for_timeout(600)
+        toggle.click()
+        p.wait_for_function("document.documentElement.classList.contains('dark')")
         p.keyboard.press("Control+k")
         p.get_by_label("Find a page").fill("ReplyForge")
         p.keyboard.press("Enter")

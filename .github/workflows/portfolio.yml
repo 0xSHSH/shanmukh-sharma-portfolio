@@ -38,7 +38,7 @@ jobs:
           path: previews
   previews:
     needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/portfolio/reader-tools' && github.event.head_commit.message == 'Verify gallery results and publish portfolio previews'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/portfolio/reader-tools' && github.event.head_commit.message == 'Hydrate the theme switch after mount and check both themes'
     runs-on: ubuntu-latest
     permissions:
       contents: write

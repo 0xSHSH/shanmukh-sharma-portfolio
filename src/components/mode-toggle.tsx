@@ -3,13 +3,19 @@
 import { Button } from '@/components/ui/button';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ThemeAnimationType,
   useModeAnimation,
 } from 'react-theme-switch-animation';
 
 export function ModeToggle() {
+  const [mounted,setMounted]=useState(false);
+  useEffect(()=>setMounted(true),[]);
+  return mounted ? <ThemeSwitch /> : <span aria-hidden="true" className="inline-block size-10" />;
+}
+
+function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
 
   // 1. Circle animation hook
