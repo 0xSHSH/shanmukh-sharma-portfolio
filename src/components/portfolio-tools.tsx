@@ -14,6 +14,8 @@ const links = [
 ];
 
 export function PortfolioTools() {
+ const [ready,setReady]=useState(false)
+ useEffect(()=>setReady(true),[])
   const dialog=useRef<HTMLDialogElement>(null);
   const [query,setQuery]=useState('');
   const path=usePathname();
@@ -31,7 +33,7 @@ export function PortfolioTools() {
   useEffect(()=>{dialog.current?.close()},[path]);
   const matches=links.filter(([name])=>name.toLowerCase().includes(query.trim().toLowerCase()));
   return <>
-    <button type="button" className="rounded-md border px-3 py-2 text-sm hover:bg-muted" onClick={open}>Explore <kbd className="ml-1 hidden text-xs text-muted-foreground sm:inline">⌘ / Ctrl K</kbd></button>
+    <button disabled={!ready} type="button" className="rounded-md border px-3 py-2 text-sm hover:bg-muted" onClick={open}>Explore <kbd className="ml-1 hidden text-xs text-muted-foreground sm:inline">⌘ / Ctrl K</kbd></button>
     <dialog aria-label="Explore portfolio" ref={dialog} className="w-[92%] max-w-md rounded-xl border bg-background p-4 text-foreground shadow-xl backdrop:bg-black/50" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
       <div className="flex gap-2">
         <input aria-label="Find a page" placeholder="Find a page or project" value={query} className="min-w-0 flex-1 rounded-md border bg-transparent px-3 py-2" onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')dialog.current?.querySelector('a')?.click()}}/>

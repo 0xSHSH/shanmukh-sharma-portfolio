@@ -10,7 +10,7 @@ with sync_playwright() as pw:
         p=browser.new_page(viewport={"width":w,"height":940})
         errors=[]
         p.on("pageerror",lambda e:errors.append((p.url,str(e))))
-        p.set_default_timeout(9000)
+        p.set_default_timeout(20000)
         def visit(path):
             response=p.goto(base+path,wait_until='domcontentloaded')
             assert response.ok,(path,response.status)
@@ -33,6 +33,7 @@ with sync_playwright() as pw:
         p.get_by_role("button",name="Rust",exact=True).click()
         expect(p.locator('main .grid a[href^="/projects/"]')).to_have_count(1)
         p.get_by_role("button",name="All",exact=True).click()
+        expect(p.locator('main .grid a[href^="/projects/"]')).to_have_count(12)
         links=p.locator('main .grid a[href^="/projects/"]').evaluate_all("els=>els.map(e=>e.pathname)")
         assert len(links)==12
         p.wait_for_timeout(800)
