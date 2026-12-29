@@ -1,0 +1,16 @@
+name: Calendar snapshot
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/calendar.yml']
+permissions:
+  contents: read
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read public calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='{user(login:"0xSHSH"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount contributionLevel}}}}}}' --jq '.data.user.contributionsCollection.contributionCalendar.weeks[].contributionDays[] | [.date,.contributionCount,.contributionLevel] | @csv'
