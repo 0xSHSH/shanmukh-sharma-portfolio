@@ -36,21 +36,24 @@ jobs:
         with:
           name: portfolio-previews
           path: previews
-  previews:
+  live:
     needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/portfolio/reader-tools' && github.event.head_commit.message == 'Hydrate the theme switch after mount and check both themes'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 8
+    env:
+      PORTFOLIO_URL: https://shanmukh-sharma-portfolio.vercel.app
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
         with:
-          name: portfolio-previews
-          path: docs
+          persist-credentials: false
       - run: |
-          git add docs/*.png
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Add desktop and mobile screenshots from browser checks'
-          git push origin HEAD:portfolio/reader-tools
+          pip install playwright
+          playwright install chromium
+          for attempt in {1..15}; do
+            if curl -fsSL --max-time 10 "$PORTFOLIO_URL/projects/pylib" | grep -i 'PyLib Interactive' >/dev/null; then
+              break
+            fi
+            sleep 8
+          done
+          python tests/browser.py
