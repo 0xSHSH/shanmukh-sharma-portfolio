@@ -18,10 +18,21 @@ jobs:
           node-version: 22
       - run: pnpm install --frozen-lockfile
       - run: |
-          git ls-files public | head -80
-          for url in https://shanmukh-sharma-portfolio.vercel.app https://0xshsh.github.io/PyLibProjects/ https://redrob-talentgraph-ai.vercel.app https://fin-tech-nexus.vercel.app/ https://algoviz-0xshsh.netlify.app/ https://algoviz777.vercel.app/ https://java-mail.vercel.app; do
-            (curl --max-time 14 -sSL -o /dev/null -w "Probe $url %{http_code}\n" "$url" || true) &
+          test -s public/shanmukh-sharma-resume.pdf
+          for url in https://shanmukh-sharma-portfolio.vercel.app https://0xshsh.github.io/PyLibProjects/ https://redrob-talentgraph-ai.vercel.app https://fin-tech-nexus.vercel.app/ https://algoviz777.vercel.app/ https://java-mail.vercel.app; do
+            (echo "Probe $url $(curl --max-time 14 -sSL "$url" | grep -Eio '<title[^>]*>[^<]*' | head -1)") &
           done
           wait
       - run: pnpm build
       - run: pnpm lint
+      - run: |
+          pip install playwright
+          playwright install chromium
+          pnpm start &
+          curl -sf --retry 15 --retry-connrefused localhost:3000 -o /dev/null
+          python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-previews
+          path: previews

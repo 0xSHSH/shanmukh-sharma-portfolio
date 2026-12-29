@@ -1,0 +1,45 @@
+from playwright.sync_api import sync_playwright,expect
+from pathlib import Path
+import os
+
+base=os.environ.get("PORTFOLIO_URL","http://localhost:3000")
+Path("previews").mkdir(exist_ok=True)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    for w in (1440,390):
+        p=browser.new_page(viewport={"width":w,"height":940})
+        errors=[]
+        p.on("pageerror",lambda e:errors.append(str(e)))
+        p.set_default_timeout(9000)
+        def visit(path):
+            response=p.goto(base+path,wait_until='domcontentloaded')
+            assert response.ok,(path,response.status)
+            p.wait_for_selector("h1")
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),path
+        visit("/")
+        p.wait_for_timeout(1800)
+        p.screenshot(path=f"previews/home-{w}.png")
+        p.keyboard.press("Control+k")
+        p.get_by_label("Find a page").fill("ReplyForge")
+        p.keyboard.press("Enter")
+        p.wait_for_url("**/projects/replyforge")
+        visit("/projects")
+        p.get_by_role("button",name="Rust",exact=True).click()
+        expect(p.locator('main a[href^="/projects/"]')).to_have_count(1)
+        p.get_by_role("button",name="All",exact=True).click()
+        links=p.locator('main a[href^="/projects/"]').evaluate_all("els=>els.map(e=>e.pathname)")
+        assert len(links)==12
+        p.wait_for_timeout(800)
+        p.screenshot(path=f"previews/projects-{w}.png")
+        for path in links:
+            visit(path)
+            p.wait_for_function('document.querySelector("main img")?.naturalWidth > 0')
+        visit('/ask')
+        p.get_by_role("button",name="Rust").click()
+        expect(p.locator("main section")).to_contain_text("ReplyForge")
+        for path in ['/now','/guestbook','/recruiter']:
+            visit(path)
+        assert p.request.get(base+"/shanmukh-sharma-resume.pdf").body().startswith(b'%PDF')
+        assert b'/projects/pylib' in p.request.get(base+"/sitemap.xml").body()
+        assert not errors,errors
+        p.close()

@@ -56,6 +56,7 @@ export default function Github() {
         const response = await fetch(
           `${githubConfig.apiUrl}/${githubConfig.username}.json`,
         );
+        if (!response.ok) throw new Error('Activity temporarily unavailable');
         const data: { contributions?: unknown[] } = await response.json();
 
         if (data?.contributions && Array.isArray(data.contributions)) {
@@ -90,8 +91,8 @@ export default function Github() {
             }));
 
           if (validContributions.length > 0) {
-            // Calculate total contributions
-            const total = validContributions.reduce(
+            // Match the displayed year
+            const total = filterLastYear(validContributions).reduce(
               (sum, item) => sum + item.count,
               0,
             );
@@ -131,7 +132,7 @@ export default function Github() {
             </p>
             {!isLoading && !hasError && totalContributions > 0 && (
               <p className="text-primary mt-1 text-sm font-medium">
-                Total:{" "}
+                Past year:{" "}
                 <span className="font-black">
                   {totalContributions.toLocaleString()}
                 </span>{" "}

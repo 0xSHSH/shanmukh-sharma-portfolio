@@ -15,6 +15,7 @@ export function AnimatedText() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % TAGLINES.length);
     }, 2500);

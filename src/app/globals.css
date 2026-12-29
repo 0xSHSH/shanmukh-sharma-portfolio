@@ -138,3 +138,13 @@ code[data-line-numbers-max-digits="2"] > [data-line]::before {
 code[data-line-numbers-max-digits="3"] > [data-line]::before {
   width: 3rem;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media print {
+  body, main { background: white !important; color: black !important; }
+  main { padding: 0 !important; }
+  main section { break-inside: avoid; }
+  .text-muted-foreground { color: #333 !important; }
+}

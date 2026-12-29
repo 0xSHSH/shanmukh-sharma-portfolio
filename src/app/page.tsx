@@ -1,3 +1,5 @@
+import { PortfolioTools, PuneTime, Share } from '@/components/portfolio-tools';
+import { studies, contributions } from '@/data/studies';
 import Github from '@/components/Github';
 import { AnimatedText } from '@/components/animated-text';
 import { Icons } from '@/components/icons';
@@ -115,7 +117,7 @@ export default function Page() {
                 name={DATA.name}
                 initials={DATA.initials}
                 src={DATA.avatarUrl}
-                className="size-28 border border-border shadow-sm md:size-32"
+                className="size-28 motion-safe:transition-transform motion-safe:hover:scale-105 border border-border shadow-sm md:size-32"
               />
             </BlurFade>
             <BlurFade delay={BLUR_FADE_DELAY * 2}>
@@ -127,7 +129,7 @@ export default function Page() {
                 <p className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground">
                   <span>{DATA.secondaryTitle}</span>
                   <span className="text-muted-foreground/50">•</span>
-                  <span>{DATA.location}</span>
+                  <span>{DATA.location}<PuneTime /></span>
                 </p>
               </div>
             </BlurFade>
@@ -143,6 +145,8 @@ export default function Page() {
             </BlurFade>
             <BlurFade delay={BLUR_FADE_DELAY * 3.5}>
               <div className="flex flex-wrap items-center justify-center gap-2">
+                <Link href="/recruiter" className={buttonVariants({size:'sm'})}>Recruiter view</Link>
+                <PortfolioTools />
                 {showResume && (
                   <Link
                     href={DATA.resumeUrl}
@@ -294,25 +298,31 @@ export default function Page() {
               </div>
             </BlurFade>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {DATA.projects.map((project, id) => (
+              {studies.slice(0,3).map((project, id) => (
                 <BlurFade
                   key={project.title}
                   delay={BLUR_FADE_DELAY * 10 + id * 0.05}
                 >
                   <ProjectCard
-                    href={project.href}
+                    href={'/projects/'+project.slug}
                     title={project.title}
-                    subtitle={project.subtitle}
-                    description={project.description}
-                    dates={project.dates}
-                    tags={project.technologies}
+                    subtitle={project.focus}
+                    description={project.approach}
+                    dates=""
+                    tags={project.tags}
                     image={project.image}
-                    video={project.video}
-                    links={project.links}
-                    badge={project.badge}
+                    links={[
+                      {type:'Case study',href:'/projects/'+project.slug,icon:<FileText size={13}/>},
+                      ...(project.demo?[{type:'Demo',href:project.demo,icon:<Icons.globe className="size-3"/>}]:[]),
+                      {type:'Source',href:'https://github.com/0xSHSH/'+project.repo,icon:<GithubLucide size={13}/>}
+                    ]}
                   />
                 </BlurFade>
               ))}
+            </div>
+            <div className="flex flex-wrap gap-5 text-sm underline underline-offset-4">
+              <Link href="/projects">View all {studies.length} projects →</Link>
+              <Link href="/now">Now</Link><Link href="/ask">Ask Shanmukh</Link>
             </div>
           </div>
         </section>
@@ -440,6 +450,10 @@ export default function Page() {
         <section id="github-activity">
           <BlurFade delay={BLUR_FADE_DELAY * 15}>
             <Github />
+            <div className="mt-8 space-y-3">
+              <h2 className="font-serif text-xl font-bold">Merged open-source contributions</h2>
+              {contributions.map(([org,title,url])=><a key={url} href={url} className="block border-b pb-3 text-sm hover:underline"><span className="text-muted-foreground">{org} · </span>{title} ↗</a>)}
+            </div>
           </BlurFade>
         </section>
 
@@ -537,6 +551,7 @@ export default function Page() {
               </div>
             </BlurFade>
           </div>
+          <div className="text-center"><Link href="/guestbook" className="text-sm underline underline-offset-4">Guestbook</Link><Share/></div>
         </section>
       </main>
     </div>

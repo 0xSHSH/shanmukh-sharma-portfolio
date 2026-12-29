@@ -73,7 +73,7 @@ export function ProjectCard({
       {href ? (
         <Link
           href={href}
-          target="_blank"
+          target={href.startsWith('/') ? undefined : '_blank'}
           rel="noopener noreferrer"
           className={cn('block cursor-pointer', className)}
         >
@@ -95,7 +95,7 @@ export function ProjectCard({
           {subtitle ? (
             <p className="font-sans text-xs text-muted-foreground">{subtitle}</p>
           ) : null}
-          <time className="font-sans text-xs">{dates}</time>
+          {dates && <time className="font-sans text-xs">{dates}</time>}
           <div className="hidden font-sans text-xs underline print:visible">
             {link
               ?.replace('https://', '')
@@ -133,7 +133,7 @@ export function ProjectCard({
                 <Link
                   href={item.href}
                   key={idx}
-                  target="_blank"
+                  target={item.href.startsWith('/') ? undefined : '_blank'}
                   rel="noopener noreferrer"
                 >
                   <Badge className="flex gap-2 px-2 py-1 text-[10px]">

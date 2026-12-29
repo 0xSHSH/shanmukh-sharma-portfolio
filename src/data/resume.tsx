@@ -4,7 +4,7 @@ import { HomeIcon } from 'lucide-react';
 export const DATA = {
   name: 'Shanmukh Sharma',
   initials: 'SS',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://shanmukh-sharma-portfolio.vercel.app',
   location: 'Pune, Maharashtra, India',
   locationLink: 'https://www.google.com/maps/place/Pune,+Maharashtra,+India',
   title: 'AI & Full-Stack Developer',
@@ -12,9 +12,9 @@ export const DATA = {
   description:
     'Portfolio of Shanmukh Sharma, a Pune-based Information Technology student building practical AI applications, automation workflows and full-stack products using Python, Java, FastAPI, React and Next.js.',
   summary:
-    "I'm an Information Technology student at Sinhgad Institute of Technology and Science, Pune, graduating in 2027. I build practical AI applications, automation workflows and full-stack products using Python, Java, FastAPI, React and JavaScript. I'm currently open to internships, entry-level engineering roles, freelance projects and technical collaborations in AI engineering, GenAI and full-stack development.",
+    "I study Information Technology at Sinhgad Institute of Technology and Science in Pune and expect to graduate in 2027. During my internship at Observal, I worked on backend services, automation and AI evaluation. I like building software that lets people see how a result was reached and test it for themselves.",
   heroDescription:
-    'I build practical AI applications, automation workflows and full-stack products using Python, Java, FastAPI, React and JavaScript.',
+    'I build tools for learning and working with AI, from a browser-based Python playground to a dashboard that explains candidate rankings.',
   availability:
     'Open to internships, entry-level roles, freelance projects and technical collaborations.',
   contactText:
@@ -172,165 +172,6 @@ export const DATA = {
       logoUrl: '/sits-logo.png',
       period: 'Expected 2027',
       location: 'Pune, Maharashtra, India',
-    },
-  ],
-  projects: [
-    {
-      title: 'TalentGraph',
-      subtitle: 'Explainable AI Candidate Intelligence Platform',
-      href: 'https://redrob-talentgraph-ai.vercel.app',
-      dates: '2026',
-      active: true,
-      badge: 'Hackathon Submission',
-      description:
-        'An explainable candidate-ranking platform that evaluates professional evidence using deterministic scoring, profile-consistency checks and candidate-specific reasoning. It includes a searchable dashboard and a reproducible CPU-only ranking workflow. Built for the Redrob India Runs Data & AI Challenge, Track 1.',
-      technologies: [
-        'Python',
-        'FastAPI',
-        'Next.js',
-        'TypeScript',
-        'Tailwind CSS',
-        'Recharts',
-      ],
-      links: [
-        {
-          type: 'Website',
-          href: 'https://redrob-talentgraph-ai.vercel.app',
-          icon: <Icons.globe className="h-4 w-4" />,
-        },
-        {
-          type: 'Source',
-          href: 'https://github.com/0xSHSH/redrob-talentgraph-ai',
-          icon: <Icons.github className="h-4 w-4" />,
-        },
-        {
-          type: 'API Docs',
-          href: 'https://redrob-talentgraph-api.onrender.com/docs',
-          icon: <Icons.globe className="h-4 w-4" />,
-        },
-      ],
-      image: '/projects/talentgraph-project.png',
-      video: '',
-    },
-    {
-      title: 'FinTech Nexus',
-      subtitle: 'Unified Crypto-Fiat Sandbox Platform',
-      href: 'https://fin-tech-nexus.vercel.app/',
-      dates: '2025 – 2026',
-      active: true,
-      badge: 'Sandbox Demo',
-      description:
-        'A full-stack sandbox dashboard for fiat balances, cryptocurrency tracking, transactions, portfolio views, KYC-style workflows and account management. No real money moves through the application.',
-      technologies: [
-        'React',
-        'Vite',
-        'Tailwind CSS',
-        'Node.js',
-        'Express.js',
-        'JWT',
-        'MongoDB',
-        'Recharts',
-      ],
-      links: [
-        {
-          type: 'Website',
-          href: 'https://fin-tech-nexus.vercel.app/',
-          icon: <Icons.globe className="h-4 w-4" />,
-        },
-        {
-          type: 'Backend',
-          href: 'https://fintech-nexus-backend.onrender.com/',
-          icon: <Icons.globe className="h-4 w-4" />,
-        },
-        {
-          type: 'Source',
-          href: 'https://github.com/0xSHSH/FinTech-Nexus',
-          icon: <Icons.github className="h-4 w-4" />,
-        },
-      ],
-      image: '/projects/fintech-nexus-project.png',
-      video: '',
-    },
-    {
-      title: 'Advanced Network Threat Detection System',
-      subtitle: 'Explainable Machine Learning for Network Security',
-      href: 'https://github.com/0xSHSH/threat-detection-system',
-      dates: '2025',
-      active: true,
-      badge: '',
-      description:
-        'A machine-learning system for network anomaly and threat detection combining classification, anomaly detection, clustering and explainability workflows.',
-      technologies: [
-        'Python',
-        'Scikit-learn',
-        'TensorFlow',
-        'Pandas',
-        'NumPy',
-        'SHAP',
-      ],
-      links: [
-        {
-          type: 'Source',
-          href: 'https://github.com/0xSHSH/threat-detection-system',
-          icon: <Icons.github className="h-4 w-4" />,
-        },
-      ],
-      image: '/projects/threat-detection-project.png',
-      video: '',
-    },
-    {
-      title: 'JavaMail',
-      subtitle: 'Full-Stack Email Management Application',
-      href: 'https://github.com/0xSHSH/JavaMail',
-      dates: '2025',
-      active: true,
-      badge: '',
-      description:
-        'A Java-based email application with authentication, inbox management, compose, reply, forward, drafts, search, labels, trash and profile workflows.',
-      technologies: [
-        'Java 17',
-        'Jakarta Servlets',
-        'JSP',
-        'JSTL',
-        'JDBC',
-        'MySQL',
-        'Apache Tomcat',
-        'Maven',
-      ],
-      links: [
-        {
-          type: 'Source',
-          href: 'https://github.com/0xSHSH/JavaMail',
-          icon: <Icons.github className="h-4 w-4" />,
-        },
-      ],
-      image: '/projects/javamail-project.png',
-      video: '',
-    },
-    {
-      title: 'AlgoViz',
-      subtitle: 'Interactive Sorting Algorithm Visualizer',
-      href: 'https://algoviz-0xshsh.netlify.app/',
-      dates: '2024 – 2025',
-      active: true,
-      badge: '',
-      description:
-        'An interactive learning tool for visualizing sorting algorithms and comparing their behaviour, efficiency and stability.',
-      technologies: ['JavaScript', 'HTML', 'CSS'],
-      links: [
-        {
-          type: 'Website',
-          href: 'https://algoviz-0xshsh.netlify.app/',
-          icon: <Icons.globe className="h-4 w-4" />,
-        },
-        {
-          type: 'Source',
-          href: 'https://github.com/0xSHSH/AlgoViz',
-          icon: <Icons.github className="h-4 w-4" />,
-        },
-      ],
-      image: '/projects/algoviz-project.png',
-      video: '',
     },
   ],
   hackathons: [],

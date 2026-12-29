@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import Navbar from '@/components/navbar';
 import { ThemeProvider } from '@/components/theme-provider';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -19,9 +20,10 @@ const fontSerif = FontSerif({
   weight: '400',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://shanmukh-sharma-portfolio.vercel.app';
 
 export const metadata: Metadata = {
+  alternates: {canonical:'/'},
   metadataBase: new URL(siteUrl),
   title: {
     default: 'Shanmukh Sharma | AI & Full-Stack Developer',
@@ -90,9 +92,10 @@ export default function RootLayout({
         >
           <TooltipProvider delayDuration={0}>
             {children}
-            <Navbar />
+            <div className="print:hidden"><Navbar /></div>
           </TooltipProvider>
         </ThemeProvider>
+        {process.env.VERCEL && process.env.ENABLE_ANALYTICS === 'true' && <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />}
       </body>
     </html>
   );
