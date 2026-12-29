@@ -1,49 +1,62 @@
-# Shanmukh Sharma — Portfolio
+# Shanmukh Sharma
 
-Personal portfolio of Shanmukh Sharma, an AI & Full-Stack Developer and BE Information Technology student based in Pune, India.
+AI and full-stack developer studying Information Technology in Pune, India.
 
-Built with Next.js (App Router), TypeScript and Tailwind CSS.
+[Portfolio](https://shanmukh-sharma-portfolio.vercel.app/) · [Project index](https://shanmukh-sharma-portfolio.vercel.app/projects) · [Recruiter view](https://shanmukh-sharma-portfolio.vercel.app/recruiter) · [Résumé PDF](https://shanmukh-sharma-portfolio.vercel.app/shanmukh-sharma-resume.pdf)
 
-## Getting started
+[![Portfolio checks](https://github.com/0xSHSH/shanmukh-sharma-portfolio/actions/workflows/portfolio.yml/badge.svg)](https://github.com/0xSHSH/shanmukh-sharma-portfolio/actions/workflows/portfolio.yml)
 
-This project uses **pnpm** as its package manager.
+<p><img width="76%" src="docs/home-1440.png" alt="Desktop portfolio with the original serif headings"><img width="21%" src="docs/projects-390.png" alt="Mobile project gallery"></p>
 
-```bash
+## Take a short tour
+
+- Press **Ctrl K** or **⌘ K** to find a project or page. Use **Explore** on a phone.
+- Try [PyLib](https://shanmukh-sharma-portfolio.vercel.app/projects/pylib), [TalentGraph](https://shanmukh-sharma-portfolio.vercel.app/projects/talentgraph) or [ReplyForge](https://shanmukh-sharma-portfolio.vercel.app/projects/replyforge). Each study explains a problem, implementation choices and a practical check.
+- Search the [portfolio index](https://shanmukh-sharma-portfolio.vercel.app/ask) using a technology or topic. The search runs locally against published entries without sending questions to a provider.
+- The [guestbook](https://shanmukh-sharma-portfolio.vercel.app/guestbook) opens a draft in your email app. Only explicitly approved notes are added to the page manually.
+
+## Run locally
+
+Use Node.js 22, Corepack and the pinned pnpm release.
+
+~~~sh
 corepack enable
-pnpm install
-pnpm dev      # start the local dev server
-pnpm lint     # run ESLint
-pnpm build    # create a production build
-pnpm start    # serve the production build
-```
+pnpm install --frozen-lockfile
+pnpm dev
+~~~
 
-## Environment variables
+Visit http://localhost:3000. For a production check, run the following in place of the development server.
 
-| Variable               | Required | Description                                                        |
-| ---------------------- | -------- | ------------------------------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL` | Yes      | Absolute production URL used for metadata, canonical and OG tags.  |
+~~~sh
+pnpm lint
+pnpm build
+pnpm start
+~~~
 
-Create a `.env.local` for local development:
+In another terminal, install the test dependencies and run the desktop and phone checks.
 
-```bash
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
+~~~sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser.py
+~~~
 
-Set the production value (for example `https://shanmukhsharma.dev`) in your hosting provider.
+## Maintain the site
 
-## Project data
+| Content | Source |
+| --- | --- |
+| Biography, contact, skills, internship and education | [resume.tsx](src/data/resume.tsx) |
+| Project order, case studies and merged contributions | [studies.ts](src/data/studies.ts) |
+| Local screenshots | [public/projects](public/projects) |
+| Current interests | [Now](src/app/now/page.tsx) |
+| Approved notes | [Guestbook](src/app/guestbook/page.tsx) |
 
-All personal content — identity, summary, social links, education, internship,
-skills, projects, certifications, GitHub username, resume path and section
-visibility — is centralized in [`src/data/resume.tsx`](src/data/resume.tsx).
+The first three studies appear on the homepage. Keep slugs stable when changing the order. Use public screenshots with no credentials or personal data. The contribution calendar uses a third-party public data source and links back to GitHub if it is unavailable.
 
-## Deploying to Vercel
+## Deployment
 
-1. Push this repository to GitHub.
-2. Import the repository in Vercel and select **pnpm** as the package manager.
-3. Add the `NEXT_PUBLIC_SITE_URL` environment variable (Production, Preview and Development).
-4. Deploy. Build command `pnpm build`, output is handled automatically by the Next.js preset.
+The existing Vercel Git integration builds Next.js on pushes. Set NEXT_PUBLIC_SITE_URL to the production origin for canonical URLs and metadata. If changing domains, regenerate public/share.png and update the share link and production references.
 
-## License
+Analytics is off by default. To opt in, enable Web Analytics in the Vercel dashboard and set ENABLE_ANALYTICS=true before building on Vercel.
 
-See [LICENSE](LICENSE).
+The interface uses Instrument Serif and DM Sans, Tailwind, Next.js App Router and Framer Motion. [License](LICENSE).

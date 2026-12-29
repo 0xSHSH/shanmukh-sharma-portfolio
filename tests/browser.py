@@ -25,9 +25,9 @@ with sync_playwright() as pw:
         p.wait_for_url("**/projects/replyforge")
         visit("/projects")
         p.get_by_role("button",name="Rust",exact=True).click()
-        expect(p.locator('main a[href^="/projects/"]')).to_have_count(1)
+        expect(p.locator('main .grid a[href^="/projects/"]')).to_have_count(1)
         p.get_by_role("button",name="All",exact=True).click()
-        links=p.locator('main a[href^="/projects/"]').evaluate_all("els=>els.map(e=>e.pathname)")
+        links=p.locator('main .grid a[href^="/projects/"]').evaluate_all("els=>els.map(e=>e.pathname)")
         assert len(links)==12
         p.wait_for_timeout(800)
         p.screenshot(path=f"previews/projects-{w}.png")
@@ -37,9 +37,15 @@ with sync_playwright() as pw:
         visit('/ask')
         p.get_by_role("button",name="Rust").click()
         expect(p.locator("main section")).to_contain_text("ReplyForge")
+        p.get_by_label("Ask about Shanmukh").fill("Does he have experience with Rust?")
+        expect(p.locator("main section")).to_contain_text("ReplyForge")
         for path in ['/now','/guestbook','/recruiter']:
             visit(path)
         assert p.request.get(base+"/shanmukh-sharma-resume.pdf").body().startswith(b'%PDF')
         assert b'/projects/pylib' in p.request.get(base+"/sitemap.xml").body()
+        p.locator("a[download]").wait_for()
+        visit('/')
+        p.get_by_text("Share portfolio").click()
+        p.wait_for_function('document.querySelector("img[src*=share]")?.naturalWidth > 0')
         assert not errors,errors
         p.close()

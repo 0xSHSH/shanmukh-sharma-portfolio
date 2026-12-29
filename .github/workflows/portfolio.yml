@@ -36,3 +36,21 @@ jobs:
         with:
           name: portfolio-previews
           path: previews
+  previews:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/portfolio/reader-tools' && github.event.head_commit.message == 'Verify gallery results and publish portfolio previews'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: portfolio-previews
+          path: docs
+      - run: |
+          git add docs/*.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add desktop and mobile screenshots from browser checks'
+          git push origin HEAD:portfolio/reader-tools

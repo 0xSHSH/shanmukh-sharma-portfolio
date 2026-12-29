@@ -1,10 +1,7 @@
 name: Prepare portfolio images
-on: 
-  push:
-    branches: ['portfolio/reader-tools']
-    paths: ['.github/workflows/images.yml']
+on: workflow_dispatch
 permissions:
-  contents: write
+  contents: read
 jobs:
   images:
     runs-on: ubuntu-latest
@@ -32,8 +29,9 @@ jobs:
               except Exception as e: print("Missing",name,str(e))
           qrcode.make("https://shanmukh-sharma-portfolio.vercel.app/").save("public/share.png")
           PY
-          git add public/projects public/share.png
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git diff --cached --quiet || git commit -m 'Include public project screenshots and portfolio QR'
-          git push origin HEAD:portfolio/reader-tools
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-images
+          path: |
+            public/projects
+            public/share.png
