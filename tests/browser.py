@@ -55,6 +55,16 @@ with sync_playwright() as pw:
             const images=[...document.querySelectorAll('main .grid img')]
             return images.length===12 && images.every(i=>i.naturalWidth>0 && i.src.endsWith('.webp') && i.width>0)
         }""")
+        repos=p.locator('a[data-repo]')
+        assert repos.count()>=27,repos.count()
+        hrefs=repos.evaluate_all('els=>els.map(e=>e.href)')
+        assert len(hrefs)==len(set(hrefs)) and all(h.startswith('https://github.com/0xSHSH/') for h in hrefs)
+        field=p.get_by_label('Search projects')
+        field.fill('clipharbor')
+        expect(repos).to_have_count(1)
+        expect(repos.first).to_have_attribute('href','https://github.com/0xSHSH/clipharbor')
+        field.fill('')
+        expect(p.locator('main .grid a[href^="/projects/"]')).to_have_count(12)
         links=p.locator('main .grid a[href^="/projects/"]').evaluate_all("els=>els.map(e=>e.pathname)")
         assert len(links)==12
         p.wait_for_timeout(800)

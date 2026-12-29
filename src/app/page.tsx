@@ -326,7 +326,7 @@ export default function Page() {
               ))}
             </div>
             <div className="flex flex-wrap gap-5 text-sm underline underline-offset-4">
-              <Link href="/projects">View all {studies.length} projects →</Link>
+              <Link href="/projects">View all projects →</Link>
               <Link href="/now">Now</Link><Link href="/ask">Ask Shanmukh</Link>
             </div>
           </div>
