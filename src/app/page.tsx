@@ -1,3 +1,5 @@
+import { StackTree } from '@/components/stack-tree';
+import { Box } from 'lucide-react';
 import { PortfolioTools, PuneTime, Share } from '@/components/portfolio-tools';
 import { studies, contributions } from '@/data/studies';
 import Github from '@/components/Github';
@@ -55,6 +57,7 @@ import path from 'path';
 const BLUR_FADE_DELAY = 0.04;
 
 const SKILL_ICON_MAP: Record<string, React.ReactNode> = {
+  WebGL: <Box />,
   Python: <Python />,
   Java: <Java />,
   JavaScript: <JavaScript />,
@@ -204,6 +207,8 @@ export default function Page() {
           <div className="flex flex-col gap-y-5">
             <BlurFade delay={BLUR_FADE_DELAY * 5}>
               <h2 className="font-serif text-xl font-bold">Technical Skills</h2>
+              <p className="text-sm text-muted-foreground">Select a technology to explore a project.</p>
+              <StackTree icons={SKILL_ICON_MAP}/>
             </BlurFade>
             <div className="space-y-5">
               {DATA.skillGroups.map((group, groupId) => (

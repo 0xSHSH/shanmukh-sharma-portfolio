@@ -32,6 +32,16 @@ with sync_playwright() as pw:
         p.wait_for_timeout(600)
         toggle.click()
         p.wait_for_function("document.documentElement.classList.contains('dark')")
+        tree=p.locator("#tech-stack")
+        tree.scroll_into_view_if_needed()
+        expect(tree.locator("a")).to_have_count(12)
+        p.wait_for_function('document.querySelectorAll("#tech-stack a span svg").length >= 12')
+        assert tree.evaluate("el=>el.getAnimations({subtree:true}).length>=12")
+        tree.locator("a").first.locator('span').first.click()
+        p.wait_for_url("**/projects/fintech")
+        visit("/")
+        p.get_by_role("button",name="Toggle theme").wait_for()
+        p.wait_for_timeout(1400)
         p.keyboard.press("Control+k")
         p.get_by_label("Find a page").fill("ReplyForge")
         p.keyboard.press("Enter")
@@ -41,6 +51,10 @@ with sync_playwright() as pw:
         expect(p.locator('main .grid a[href^="/projects/"]')).to_have_count(1)
         p.get_by_role("button",name="All",exact=True).click()
         expect(p.locator('main .grid a[href^="/projects/"]')).to_have_count(12)
+        p.wait_for_function("""() => {
+            const images=[...document.querySelectorAll('main .grid img')]
+            return images.length===12 && images.every(i=>i.naturalWidth>0 && i.src.endsWith('.webp') && i.width>0)
+        }""")
         links=p.locator('main .grid a[href^="/projects/"]').evaluate_all("els=>els.map(e=>e.pathname)")
         assert len(links)==12
         p.wait_for_timeout(800)

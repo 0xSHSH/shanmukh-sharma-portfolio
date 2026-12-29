@@ -24,7 +24,7 @@ export const studies: Study[] = [
     challenge:'A shortlist is hard to review when a score hides the evidence that produced it.',
     approach:'A deterministic Python scoring pipeline combines project evidence and profile consistency checks. The dashboard exposes candidate-level reasoning so a reviewer can inspect the ranking.',
     check:'Choose a candidate and compare the stated evidence with the explanation. Treat the rank as a review aid, and examine missing evidence before making a decision.',
-    tags:['AI','Python','FastAPI','Next.js'],repo:'redrob-talentgraph-ai',demo:'https://redrob-talentgraph-ai.vercel.app',image:'/projects/talentgraph-project.png'
+    tags:['AI','Python','FastAPI','Next.js'],repo:'redrob-talentgraph-ai',demo:'https://redrob-talentgraph-ai.vercel.app',image:'/projects/talentgraph.webp'
   },
   {
     slug:'replyforge',title:'ReplyForge',focus:'A support widget backed by a single Rust executable',
@@ -73,28 +73,28 @@ export const studies: Study[] = [
     challenge:'Two algorithms can return the same result after very different amounts of work.',
     approach:'The interface represents operations as steps. A learner can revisit a swap, follow a search window or trace a path through a graph.',
     check:'Compare two sorting algorithms on the same nearly sorted input and inspect the operations that differ.',
-    tags:['Web','TypeScript','Next.js'],repo:'AlgoViz',demo:'https://algoviz777.vercel.app',image:'/projects/algoviz-project.png'
+    tags:['Web','TypeScript','Next.js'],repo:'AlgoViz',demo:'https://algoviz777.vercel.app',image:'/projects/algoviz.webp'
   },
   {
     slug:'threat-detection',title:'Network Threat Detection',focus:'Interpreting unusual network activity',
     challenge:'Operators need context for flagged network records to prioritize review.',
     approach:'The project combines classification, anomaly detection and clustering with feature explanations.',
     check:'Review the features behind an alert and compare false positives across classes before choosing a threshold.',
-    tags:['AI','Python','Scikit-learn'],repo:'threat-detection-system',image:'/projects/threat-detection-project.png'
+    tags:['AI','Python','Scikit-learn'],repo:'threat-detection-system',image:'/projects/threat-detection.webp'
   },
   {
     slug:'fintech',title:'FinTech Nexus',focus:'An account and transaction sandbox',
     challenge:'Exploring transaction flows should never put real funds at risk.',
     approach:'A React dashboard connects to an Express service and MongoDB for simulated balances, transfers and portfolio views.',
     check:'Follow a simulated transaction through the history and compare balances. All funds are fictional.',
-    tags:['Web','React','MongoDB'],repo:'FinTech-Nexus',demo:'https://fin-tech-nexus.vercel.app',image:'/projects/fintech-nexus-project.png'
+    tags:['Web','React','MongoDB'],repo:'FinTech-Nexus',demo:'https://fin-tech-nexus.vercel.app',image:'/projects/fintech.webp'
   },
   {
     slug:'javamail',title:'JavaMail',focus:'A multi-user mailbox for one installation',
     challenge:'Read state, drafts and folders must stay separate for each account.',
     approach:'The browser interface uses a Node function and PostgreSQL to handle messages between registered users.',
     check:'Open two browser profiles, send an internal message and compare read states. External SMTP delivery is outside the scope.',
-    tags:['Web','Node.js','PostgreSQL'],repo:'JavaMail',demo:'https://java-mail.vercel.app',image:'/projects/javamail-project.png'
+    tags:['Web','Node.js','PostgreSQL'],repo:'JavaMail',demo:'https://java-mail.vercel.app',image:'/projects/javamail.webp'
   }
 ]
 

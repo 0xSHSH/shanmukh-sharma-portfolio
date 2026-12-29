@@ -18,7 +18,7 @@ export default function Gallery(){
   <p role="status" className="text-sm text-muted-foreground">{list.length} {list.length===1?'project':'projects'}{!list.length&&<button className="ml-3 underline" onClick={()=>{set('All');search('')}}>Clear filters</button>}</p>
   <div className="grid gap-5 sm:grid-cols-2">
    {list.map(p=><Link key={p.slug} href={'/projects/'+p.slug} className="group overflow-hidden rounded-xl border transition-colors hover:border-foreground/50">
-    {p.image&&<Image src={p.image} width={960} height={540} sizes="(max-width:640px) 92vw,400px" alt={p.title+' interface'} className="aspect-video w-full border-b object-cover object-top"/>}
+    {p.image&&<Image unoptimized loading="eager" src={p.image} width={960} height={540} sizes="(max-width:640px) 92vw,400px" alt={p.title+' interface'} className="aspect-video w-full border-b object-cover object-top"/>}
     <div className="space-y-2 p-4"><h2 className="font-serif text-2xl">{p.title} ↗</h2><p className="text-sm">{p.focus}</p><p className="text-xs text-muted-foreground">{p.tags.join(' · ')}</p></div>
    </Link>)}
   </div>
