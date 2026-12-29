@@ -1,0 +1,27 @@
+name: Portfolio
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          git ls-files public | head -80
+          for url in https://shanmukh-sharma-portfolio.vercel.app https://0xshsh.github.io/PyLibProjects/ https://redrob-talentgraph-ai.vercel.app https://fin-tech-nexus.vercel.app/ https://algoviz-0xshsh.netlify.app/ https://algoviz777.vercel.app/ https://java-mail.vercel.app; do
+            (curl --max-time 14 -sSL -o /dev/null -w "Probe $url %{http_code}\n" "$url" || true) &
+          done
+          wait
+      - run: pnpm build
+      - run: pnpm lint
