@@ -556,6 +556,15 @@ export default function Page() {
               </div>
             </BlurFade>
           </div>
+          <aside aria-label="Support my work" className="my-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-5">
+            <div className="max-w-sm">
+              <h3 className="font-serif text-2xl">Support my work</h3>
+              <p className="mt-1 text-sm text-muted-foreground">If one of my tools saved you time, a coffee helps me keep it running.</p>
+            </div>
+            <a href="https://buymeacoffee.com/shanmukhsharma" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#ffdd00] px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[#ffe75c] focus-visible:outline-offset-4">
+              <span aria-hidden="true">☕</span> Buy me a coffee
+            </a>
+          </aside>
           <div className="text-center"><Link href="/guestbook" className="text-sm underline underline-offset-4">Guestbook</Link><Share/></div>
         </section>
       </main>

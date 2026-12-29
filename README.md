@@ -60,3 +60,10 @@ The existing Vercel Git integration builds Next.js on pushes. Set NEXT_PUBLIC_SI
 Analytics is off by default. To opt in, enable Web Analytics in the Vercel dashboard and set ENABLE_ANALYTICS=true before building on Vercel.
 
 The interface uses Instrument Serif and DM Sans, Tailwind, Next.js App Router and Framer Motion. [License](LICENSE).
+
+
+---
+
+If you found this repository useful, you can support [Shanmukh Sharma’s open-source work](https://buymeacoffee.com/shanmukhsharma).
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/shanmukhsharma)
